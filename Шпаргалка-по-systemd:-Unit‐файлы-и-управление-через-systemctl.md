@@ -6,82 +6,120 @@
 
 ---
 
-## 1. Структура Unit-файла (.service)
+## 1. Секция [Unit] — Метаданные и порядок загрузки
 
-Unit-файл состоит из трех основных секций: `[Unit]`, `[Service]` и `[Install]`.
+Секция задаёт общее описание сервиса, а также правила и порядок его запуска относительно других служб.
+
+| Параметр | Описание | Пример |
+| :--- | :--- | :--- |
+| **`Description`** | Человекочитаемое название и назначение сервиса | `Description=Production Web API Service` |
+| **`Documentation`** | Ссылка на документацию (URL или man-страницу) | `Documentation=https://docs.example.com/api` |
+| **`After`** | Запуск строго **после** указанных юнитов/сетей | `After=network.target remote-fs.target` |
+| **`Wants`** | Мягкая зависимость (попытаться запустить указанный юнит, но не падать при его сбое) | `Wants=postgresql.service` |
+| **`Requires`** | Жёсткая зависимость (если указанный юнит не запущен, данный сервис не стартует) | `Requires=docker.socket` |
+
+---
+
+## 2. Секция [Service] — Права, процессы и окружение
+
+Секция описывает параметры выполнения процесса, пользователя, окружение, запуск и перезапуск.
+
+### Права доступа и директории
+* **`User`**: Пользователь ОС, от имени которого запускается процесс (`User=www-data` или `User=dos37` [130]).
+* **`Group`**: Группа ОС для процесса (`Group=www-data`).
+* **`WorkingDirectory`**: Рабочая директория приложения (`WorkingDirectory=/opt/application`).
+
+### Команды запуска и остановки
+* **`ExecStart`**: Абсолютный путь к исполняемому файлу и аргументам (`ExecStart=/usr/bin/python3 /opt/app/main.py` [153]).
+* **`ExecStartPre` / `ExecStartPost`**: Команды, выполняемые до и после основного процесса.
+* **`ExecReload`**: Команда для мягкой перезагрузки конфигурации без остановки процесса (`ExecReload=/bin/kill -HUP $MAINPID`).
+* **`ExecStop`**: Команда для корректной остановки приложения.
+
+### Окружение и переменные
+* **`Environment`**: Переменные среды прямо в unit-файле (`Environment=NODE_ENV=production PORT=8080`).
+* **`EnvironmentFile`**: Путь к файлу с переменными среды (`EnvironmentFile=/etc/default/myapp`).
+
+### Политика перезапуска и типы
+* **`Type`**: Тип процесса (`simple`, `oneshot`, `notify`, `forking`) [153].
+* **`Restart`**: Условие автоперезапуска (`always`, `on-failure`) [125, 153].
+* **`RestartSec`**: Задержка перед повторным запуском (`RestartSec=5s`).
+* **`LimitNOFILE`**: Лимит открытых файловых дескрипторов (`LimitNOFILE=65536`).
+
+---
+
+## 3. Секция [Socket] — Активация по сетевому сокету (Socket Activation)
+
+Systemd позволяет передавать сетевой сокет (порт или UNIX-сокет) сервису, чтобы сервис запускался автоматически при поступлении входящего сетевого соединения.
 
 ```ini
 [Unit]
-Description=My Custom Application Service
+Description=Socket for Production Web API
+
+[Socket]
+ListenStream=8080
+# или для слушания конкретного IP:
+# ListenStream=127.0.0.1:8080
+# или UNIX-сокета:
+# ListenStream=/run/myapp.sock
+
+[Install]
+WantedBy=sockets.target
+```
+
+---
+
+## 4. Секция [Install] — Управление автозагрузкой
+
+Определяет таргет (целевое состояние системы), к которому привязывается сервис при выполнении команды `systemctl enable` [153].
+
+| Параметр | Описание | Пример |
+| :--- | :--- | :--- |
+| **`WantedBy`** | Таргет автозапуска (обычно многопользовательский режим) | `WantedBy=multi-user.target` [130, 153] |
+| **`Alias`** | Дополнительный псевдоним службы | `Alias=myapp.service` |
+
+---
+
+## 5. Полный пример production-юнита (`/etc/systemd/system/myapp.service`)
+
+```ini
+[Unit]
+Description=Production Web Application Service
+After=network.target postgresql.service
+Wants=postgresql.service
 
 [Service]
 Type=simple
+User=dos37
+Group=dos37
+WorkingDirectory=/opt/application
+Environment=PORT=8080 PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/default/myapp
+
 ExecStart=/usr/bin/python3 /opt/application/app.py
+ExecReload=/bin/kill -HUP $MAINPID
+
 Restart=always
+RestartSec=5s
+LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-### Разбор основных секций и параметров:
-
-| Секция | Параметр | Описание |
-| :--- | :--- | :--- |
-| **`[Unit]`** | `Description` | Описание назначения и функции сервиса. |
-| **`[Service]`** | `Type` | Тип запуска: `simple` (стандартный процесс) или `oneshot` (однократное выполнение задачи/скрипта). |
-| | `ExecStart` | Полный абсолютный путь к исполняемому файлу или команде с аргументами. |
-| | `Restart` | Условие автоперезапуска процесса (например, `always` или `on-failure`). |
-| **`[Install]`** | `WantedBy` | Таргет (уровень запуска), при котором сервис будет автоматически включаться. Обычно `multi-user.target`. |
-
 ---
 
-## 2. Основные команды управления `systemctl`
+## 6. Порядок применения изменений и отладка
 
-После добавления или изменения unit-файла в `/etc/systemd/system/` необходимо перечитать конфигурацию и применить изменения.
-
-> **Важно:** Всегда выполняйте `daemon-reload` после любого редактирования unit-файла!
-
-```bash
-sudo systemctl daemon-reload
-```
-
-### Команды управления сервисами:
-
-| Команда | Назначение |
-| :--- | :--- |
-| `sudo systemctl status <service>` | Проверить текущий статус работы и последние логи сервиса. |
-| `sudo systemctl start <service>` | Запустить сервис. |
-| `sudo systemctl stop <service>` | Остановить работающий сервис. |
-| `sudo systemctl restart <service>` | Перезапустить сервис. |
-| `sudo systemctl enable <service>` | Включить автозапуск сервиса при загрузке системы. |
-| `sudo systemctl disable <service>` | Отключить автозапуск сервиса. |
-
-> **Совет:** Команда для одновременного включения автозапуска и немедленного старта сервиса:
-> ```bash
-> sudo systemctl enable --now <service>
-> ```
-
----
-
-## 3. Мониторинг и диагностика
-
-Для просмотра списка активных таймеров и логов работы используйте команды:
-
-```bash
-# Просмотр списка всех активных таймеров systemd
-sudo systemctl list-timers
-
-# Просмотр логов конкретного сервиса через journalctl
-sudo journalctl -u <service> -f
-```
-
----
-
-## 4. Чек-лист по созданию нового сервиса
-
-- [ ] Создать исполняемый файл или скрипт приложения.
-- [ ] Создать файл `/etc/systemd/system/my-service.service`.
-- [ ] Заполнить секции `[Unit]`, `[Service]` и `[Install]`.
-- [ ] Применить изменения командой `sudo systemctl daemon-reload`.
-- [ ] Запустить сервис и проверить статус (`sudo systemctl start my-service`).
-- [ ] Включить автозапуск (`sudo systemctl enable my-service`).
+1. Перечитать файлы конфигурации с диска в оперативную память:
+   ```bash
+   sudo systemctl daemon-reload
+   ```
+2. Включить автозапуск и запустить сервис в один шаг:
+   ```bash
+   sudo systemctl enable --now myapp.service
+   ```
+3. Проверить статус и просмотреть журналы:
+   ```bash
+   sudo systemctl status myapp.service
+   sudo journalctl -u myapp.service -f --since "10 min ago"
+   ```
