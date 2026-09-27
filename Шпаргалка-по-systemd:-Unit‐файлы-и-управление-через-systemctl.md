@@ -2,6 +2,8 @@
 
 > **Примечание:** Все пользовательские и кастомные unit-файлы сервисов создаются в директории `/etc/systemd/system/`.
 
+<img width="1245" height="657" alt="image" src="https://github.com/user-attachments/assets/8e30c9dc-8f6e-4dd4-9874-0862e7b76b2b" />
+
 ---
 
 ## 1. Структура Unit-файла (.service)
