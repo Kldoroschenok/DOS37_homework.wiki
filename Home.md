@@ -12,7 +12,7 @@
 - **[Health-check для сервиса](https://github.com/Kldoroschenok/DOS37_homework/wiki/health%E2%80%90check%E2%80%90service)**  
   Как написать проверку: демон + порт + эндпоинт, с корректным `exit code`.
 
-- **[Git-ветка в приглашении bash](https://github.com/Kldoroschenok/DOS37_homework/wiki/bash-prompt-git)**  
+- **[Git-ветка в приглашении bash](https://github.com/Kldoroschenok/DOS37_homework/wiki/bash%E2%80%90prompt%E2%80%90git)**  
   Настройка `PS1` и разбор подводных камней с `PROMPT_COMMAND`.
 
 - **[SSH-подключение к GitHub](https://github.com/Kldoroschenok/DOS37_homework/wiki/ssh-github)**  
