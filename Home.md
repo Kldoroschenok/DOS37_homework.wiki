@@ -2,29 +2,40 @@
 
 Учебные материалы по администрированию Linux: скрипты, диски, сервисы.
 
+---
+
 ## 📚 Bash и скрипты
 
-- **[Практический гид по Bash](Практический-гид-по-Bash)**  
+- **[Практический гид по Bash](https://github.com/Kldoroschenok/DOS37_homework/wiki/Практический-гид-по-Bash:-от-базовых-скриптов-до-фонового-мониторинга-сервисов-и-сети)**  
   От базовых скриптов до фонового мониторинга сервисов и сети.
-- **[Health-check для сервиса](health-check-service)**  
+
+- **[Health-check для сервиса](https://github.com/Kldoroschenok/DOS37_homework/wiki/health-check-service)**  
   Как написать проверку: демон + порт + эндпоинт, с корректным `exit code`.
-- **[Git-ветка в приглашении bash](bash-prompt-git)**  
+
+- **[Git-ветка в приглашении bash](https://github.com/Kldoroschenok/DOS37_homework/wiki/bash-prompt-git)**  
   Настройка `PS1` и разбор подводных камней с `PROMPT_COMMAND`.
-- **[SSH-подключение к GitHub](ssh-github)**  
+
+- **[SSH-подключение к GitHub](https://github.com/Kldoroschenok/DOS37_homework/wiki/ssh-github)**  
   Генерация ключей, настройка, типичные ошибки.
+
+---
 
 ## 💾 Диски и RAID
 
-- **[RAID в Linux](Практическое-руководство-по-RAID)**  
+- **[RAID в Linux](https://github.com/Kldoroschenok/DOS37_homework/wiki/Практическое-руководство-по-RAID-в-Linux:-Теория,-уровни-и-администрирование-через-mdadm)**  
   Теория, уровни, администрирование через `mdadm`.
-- **[Чек-лист: подключение нового диска](Чек-лист-Подключение-диска)**  
+
+- **[Чек-лист: подключение нового диска](https://github.com/Kldoroschenok/DOS37_homework/wiki/Чек-лист:-Подключение-и-монтирование-нового-диска-в-Linux)**  
   `lsblk`, `fdisk`, `mkfs`, `mount`, `fstab`.
+
+---
 
 ## ⚙️ Systemd и сервисы
 
-- **[Шпаргалка по systemd](Шпаргалка-по-systemd-Unit-файлы)**  
+- **[Шпаргалка по systemd](https://github.com/Kldoroschenok/DOS37_homework/wiki/Шпаргалка-по-systemd:-Unit-файлы-и-управление-через-systemctl)**  
   Unit-файлы и управление через `systemctl`.
-- **[Python-сервис через systemd](systemd-python-service)**  
+
+- **[Python-сервис через systemd](https://github.com/Kldoroschenok/DOS37_homework/wiki/systemd-python-service)**  
   От скрипта — до демона: пользователь, unit, безопасность, логи.
 
 ---
@@ -35,7 +46,9 @@
 2. В конце каждой страницы — ссылки на смежные темы.
 3. Все примеры — рабочие, копируйте и адаптируйте.
 
+---
+
 ## 🔗 Внешние ссылки
 
-- [Репозиторий с домашками](https://github.com/Kldoroschenok/DOS37_homework)
-- [Issues — задать вопрос](https://github.com/Kldoroschenok/DOS37_homework/issues)
+- [📦 Репозиторий с домашками](https://github.com/Kldoroschenok/DOS37_homework)
+- [🐛 Issues — задать вопрос](https://github.com/Kldoroschenok/DOS37_homework/issues)
