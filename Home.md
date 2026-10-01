@@ -25,7 +25,7 @@
 - **[RAID в Linux](https://github.com/Kldoroschenok/DOS37_homework/wiki/Практическое-руководство-по-RAID-в-Linux:-Теория,-уровни-и-администрирование-через-mdadm)**  
   Теория, уровни, администрирование через `mdadm`.
 
-- **[Чек-лист: подключение нового диска](https://github.com/Kldoroschenok/DOS37_homework/wiki/Чек-лист:-Подключение-и-монтирование-нового-диска-в-Linux)**  
+- **[Чек-лист: подключение нового диска](https://github.com/Kldoroschenok/DOS37_homework/wiki/%D0%A7%D0%B5%D0%BA%E2%80%90%D0%BB%D0%B8%D1%81%D1%82:-%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B8-%D0%BC%D0%BE%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0-%D0%B2-Linux)**  
   `lsblk`, `fdisk`, `mkfs`, `mount`, `fstab`.
 
 ---
