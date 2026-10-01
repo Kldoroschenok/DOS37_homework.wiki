@@ -15,7 +15,7 @@
 - **[Git-ветка в приглашении bash](https://github.com/Kldoroschenok/DOS37_homework/wiki/bash%E2%80%90prompt%E2%80%90git)**  
   Настройка `PS1` и разбор подводных камней с `PROMPT_COMMAND`.
 
-- **[SSH-подключение к GitHub](https://github.com/Kldoroschenok/DOS37_homework/wiki/ssh-github)**  
+- **[SSH-подключение к GitHub](https://github.com/Kldoroschenok/DOS37_homework/wiki/ssh%E2%80%90github)**  
   Генерация ключей, настройка, типичные ошибки.
 
 ---
